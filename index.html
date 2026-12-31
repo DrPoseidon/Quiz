@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFD400">
+<meta name="description" content="Командная викторина: тяните билет, успейте ответить, набирайте очки">
+<title>Громче! Командная викторина</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFD400'/%3E%3Cpath d='M6 13v6M13 10v12M20 7v18M27 3v26' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&family=Unbounded:wght@200..900&display=swap">
+
+<!-- ВОПРОСЫ. Одна строка — один билет: описание | ответ -->
+<script type="text/plain" id="q-green">
+Порода собак королевы Елизаветы II | Корги
+Самое высокое животное на планете | Жираф
+Город, в котором стоит Эйфелева башня | Париж
+Жёлтый фрукт, который обожают мультяшные обезьяны | Банан
+Девочка, которая несла бабушке пирожки через лес | Красная Шапочка
+Планета, на которой мы живём | Земля
+Полосатая африканская лошадка | Зебра
+Дерево, которое наряжают на Новый год | Ёлка
+Насекомое, которое делает мёд | Пчела
+Деревянный мальчик с длинным носом, которого придумал Карло Коллоди | Пиноккио
+Столица Италии | Рим
+Птица, которая не летает, но отлично плавает и живёт в Антарктиде | Пингвин
+Блюдо из свёклы и капусты, которое подают со сметаной | Борщ
+Школа, в которой учился Гарри Поттер | Хогвартс
+Круглая итальянская лепёшка с сыром и томатным соусом | Пицца
+Прибор, который показывает температуру | Термометр
+Самый большой океан | Тихий
+Лучший друг Винни-Пуха, маленький и розовый | Пятачок
+Игра, в которой ставят шах и мат | Шахматы
+Сладкая вата, которая плывёт по небу | Облако
+Животное, которое носит детёныша в сумке и прыгает | Кенгуру
+Она потеряла на балу хрустальную туфельку | Золушка
+Зимний домик эскимосов из снега | Иглу
+Инструмент с чёрными и белыми клавишами | Пианино
+Он приходит на Новый год с мешком подарков и внучкой | Дед Мороз
+Бамбуковый медведь с чёрными кругами вокруг глаз | Панда
+Страна, где стоят пирамиды и Сфинкс | Египет
+Супергерой, которого укусил паук | Человек-паук
+Ночная птица, символ мудрости | Сова
+Кисло-жёлтый цитрус, который кладут в чай | Лимон
+Кукла, у которой есть дом мечты и парень Кен | Барби
+Вид спорта, где забивают мяч в ворота ногами | Футбол
+Губка, которая живёт в ананасе на дне океана | Губка Боб
+Разноцветная дуга на небе после дождя | Радуга
+Кот, который всё предлагал мышам жить дружно | Леопольд
+Устройство, которым фотографируют себя на вытянутой руке, чтобы рука была длиннее | Селфи-палка
+Японское блюдо из риса и рыбы, которое едят палочками | Суши
+Зелёный великан, который живёт на болоте с ослом по соседству | Шрек
+Месяц, в котором меньше всего дней | Февраль
+Транспорт, который ездит под землёй | Метро
+</script>
+<script type="text/plain" id="q-blue">
+Директор шоколадной фабрики, которого сыграл Джонни Депп | Вилли Уонка
+Художник, который отрезал себе часть уха | Винсент Ван Гог
+Корабль, который в 1912 году столкнулся с айсбергом | Титаник
+Город на воде, где вместо такси гондолы | Венеция
+Первый человек в космосе | Юрий Гагарин
+Учёный, которому, по легенде, на голову упало яблоко | Исаак Ньютон
+Столица Австралии | Канберра
+Сыщик с Бейкер-стрит, который играл на скрипке | Шерлок Холмс
+Единственное млекопитающее, которое умеет по-настоящему летать | Летучая мышь
+Самая длинная река Африки | Нил
+Автор «Евгения Онегина» | Александр Пушкин
+Планета с самыми заметными кольцами | Сатурн
+Итальянский десерт из маскарпоне, кофе и печенья савоярди | Тирамису
+Капитан «Чёрной жемчужины», который вечно ищет свой корабль | Джек Воробей
+Страна, подарившая США статую Свободы | Франция
+Химический элемент с символом Au | Золото
+Танец, который танцуют вдвоём и который родился в Буэнос-Айресе | Танго
+Царь, который прорубил окно в Европу | Пётр I
+Дерево, из коры которого делают пробки для вина | Пробковый дуб
+Самая высокая гора в мире | Эверест
+Девочка, которая упала в кроличью нору | Алиса
+Город, где каждый февраль или март проходит самый известный карнавал Бразилии | Рио-де-Жанейро
+Группа из Ливерпуля, которую называли «ливерпульской четвёркой» | The Beatles
+Хищное растение, которое захлопывает листья, когда на них садится муха | Венерина мухоловка
+Соус из авокадо родом из Мексики | Гуакамоле
+Музей, где за стеклом висит «Мона Лиза» | Лувр
+Орган, который перекачивает кровь | Сердце
+Человек на необитаемом острове, назвавший своего спутника Пятницей | Робинзон Крузо
+Наука о звёздах и планетах, но не гороскопы | Астрономия
+Самое быстрое наземное животное | Гепард
+Прибор, стрелка которого показывает на север | Компас
+Королева Египта, которую любили Цезарь и Марк Антоний | Клеопатра
+Волшебник, который привёл гномов к порогу Бильбо Бэггинса | Гэндальф
+Соревнование, где бегут 42 километра 195 метров | Марафон
+Японское искусство складывать фигурки из бумаги | Оригами
+Химик, которому приснилась таблица, по крайней мере так говорят | Дмитрий Менделеев
+Мексиканский праздник, на который рисуют на лице череп | День мёртвых
+Остров, где стоят огромные каменные головы моаи | Остров Пасхи
+Рептилия, которая меняет цвет и смотрит глазами в разные стороны | Хамелеон
+Бывший химик из сериала «Во все тяжкие», известный как Хайзенберг | Уолтер Уайт
+</script>
+<script type="text/plain" id="q-black">
+Страх замкнутого пространства | Клаустрофобия
+Художник, который написал «Постоянство памяти» с мягкими часами | Сальвадор Дали
+Единственная женщина с Нобелевскими премиями и по физике, и по химии | Мария Кюри
+Самая глубокая точка Мирового океана | Марианская впадина
+Композитор, который продолжал писать музыку, почти полностью потеряв слух | Людвиг ван Бетховен
+Город, погребённый под пеплом Везувия в 79 году вместе с Геркуланумом | Помпеи
+Слово, которое одинаково читается в обе стороны | Палиндром
+Архитектор, который спроектировал храм Саграда Фамилия и погиб под трамваем | Антонио Гауди
+Учёный, который открыл пенициллин благодаря плесени | Александр Флеминг
+Самая маленькая страна мира | Ватикан
+Японская техника ремонта посуды, в которой трещины подчёркивают золотом | Кинцуги
+Герой мифа, который вечно катит камень в гору | Сизиф
+Млекопитающее с клювом, которое откладывает яйца и живёт в Австралии | Утконос
+Роман, где Большой Брат следит за тобой | 1984
+Кот физика, который одновременно и жив, и мёртв | Кот Шрёдингера
+Металл, жидкий при комнатной температуре | Ртуть
+Философ, который, по преданию, жил в бочке и просил Александра Македонского не загораживать солнце | Диоген
+Прибор, который записывает колебания земной коры | Сейсмограф
+Мореплаватель, чья экспедиция первой обогнула Землю, хотя сам он не дожил до конца пути | Фернан Магеллан
+Самая маленькая кость человека, находится в ухе | Стремечко
+Боязнь пауков | Арахнофобия
+Режиссёр «Криминального чтива» и «Убить Билла» | Квентин Тарантино
+Древнее устройство, которое помогло расшифровать египетские иероглифы: на нём один текст тремя письменами | Розеттский камень
+Шифровальная машина немцев, над взломом которой работал Алан Тьюринг | Энигма
+Самая дорогая пряность в мире, её делают из рылец крокусов | Шафран
+Явление, когда кажется, что это уже происходило с тобой | Дежавю
+Герой, который убил Минотавра и вышел из лабиринта по нити | Тесей
+Пролив между Азией и Северной Америкой | Берингов
+Итальянский мореплаватель, в честь которого назвали Америку | Америго Веспуччи
+Созвездие, в котором находится Полярная звезда | Малая Медведица
+Японское трёхстишие из семнадцати слогов | Хокку
+Самая большая пустыня мира, если считать и холодные | Антарктическая
+Газ, которого больше всего в воздухе | Азот
+Автор «Ста лет одиночества» | Габриэль Гарсиа Маркес
+Человек, который не различает некоторые цвета | Дальтоник
+Корабль, на котором Чарлз Дарвин отправился в кругосветное путешествие | Бигль
+Картина Эдварда Мунка, на которой человек схватился за лицо на фоне красного неба | Крик
+Самое глубокое озеро в мире | Байкал
+Русский авангардист, который написал «Чёрный квадрат» | Казимир Малевич
+Животное с тремя сердцами и восемью щупальцами | Осьминог
+</script>
+
+<style>
+:root{
+  --yellow:#FFD400; --ink:#000; --white:#fff;
+  --green:#007A3D; --blue:#0A48D6; --black:#000;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --text:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg,var(--yellow))}
+body{font:400 17px/1.4 var(--text);color:var(--ink);background:var(--bg,var(--yellow));-webkit-tap-highlight-color:transparent}
+body[data-level=green]{--bg:var(--green)}
+body[data-level=blue]{--bg:var(--blue)}
+body[data-level=black]{--bg:var(--black)}
+body[data-level]{color:var(--white)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:none;border:0;border-radius:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+#app{
+  min-height:100vh;min-height:100dvh;max-width:560px;margin:0 auto;
+  display:flex;flex-direction:column;
+  padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+}
+.push{margin-top:auto}
+
+.btn{display:block;width:100%;min-height:60px;padding:14px 18px;font:700 18px/1.2 var(--text);text-align:center;border:3px solid currentColor}
+.btn.solid{background:var(--ink);color:var(--white);border-color:var(--ink)}
+[data-level] .btn.solid{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+[data-level] .btn.solid:focus-visible{outline-color:var(--white)}
+.btn.solid:focus-visible{outline-color:var(--ink)}
+.btn:active{transform:translateY(2px)}
+.link{min-height:44px;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* Начало */
+.logo{display:flex;align-items:baseline;font-family:var(--display);line-height:1;margin:12px 0 16px -2px}
+.lead{max-width:34ch;margin-bottom:28px}
+.lbl{display:block;font-weight:700;font-size:20px;margin-bottom:10px}
+.team-row{display:flex;border-bottom:3px solid var(--ink)}
+.team-row input{flex:1;min-width:0;height:56px;padding:0;border:0;background:none;font-size:20px;font-weight:500;border-radius:0}
+.team-row input::placeholder{color:#000;opacity:.62}
+.team-row:focus-within{background:var(--white);box-shadow:-10px 0 0 var(--white),10px 0 0 var(--white)}
+.team-row input:focus{outline:none}
+.icon{width:48px;min-height:48px;font-size:28px;line-height:1;flex:none}
+fieldset{border:0;padding:0;margin:24px 0 28px;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink)}
+.seg label{position:relative;display:grid;place-items:center;height:52px;font-weight:700;font-size:19px;cursor:pointer}
+.seg label+label{border-left:3px solid var(--ink)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--white)}
+.seg label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.stack{display:grid;gap:12px}
+
+/* Ход */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.score{list-style:none;padding:0;margin:4px 0 22px;border-top:3px solid var(--ink)}
+.score li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ink)}
+.score li.now{font-weight:700}
+.score span{min-width:0;overflow-wrap:anywhere}
+.score b{font-family:var(--display);font-weight:700}
+.who{font:800 clamp(24px,7.6vw,38px)/1.15 var(--display);overflow-wrap:anywhere;hyphens:auto}
+.hint{margin:6px 0 18px}
+.tickets{display:grid;gap:12px;flex:1;grid-auto-rows:minmax(112px,1fr);max-height:520px}
+/* Билет: отрывной корешок с очками и полукруглые вырезы на линии отрыва */
+.ticket{
+  --cut:104px;display:grid;grid-template-columns:1fr var(--cut);align-items:center;width:100%;padding:0;text-align:left;color:var(--white);
+  -webkit-mask:radial-gradient(circle 11px at calc(100% - var(--cut)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--cut)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at calc(100% - var(--cut)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--cut)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+}
+.ticket.green{background:var(--green)}.ticket.blue{background:var(--blue)}.ticket.black{background:var(--black)}
+.ticket>span{padding:0 20px}
+.ticket strong{display:block;font:700 23px/1.2 var(--display)}
+.ticket small{font-size:17px}
+.ticket .pts{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;margin:14px 0;border-left:3px dashed var(--white);line-height:1.15}
+.pts b{font:900 38px/1 var(--display)}
+.ticket:active{transform:translateX(6px)}
+.ticket:focus-visible{outline:4px solid var(--white);outline-offset:-8px}
+.note{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--white);padding:4px 14px;margin-bottom:18px}
+
+/* Вопрос */
+.time{font:900 clamp(64px,22vw,112px)/1 var(--display);margin:10px 0 12px -3px;font-variant-numeric:tabular-nums}
+.time.low{color:var(--yellow)}
+.wave{display:flex;align-items:center;gap:3px;height:72px;margin-bottom:28px}
+.wave i{flex:1;height:100%;background:currentColor;transform:scaleY(var(--h));transition:transform .35s ease-out}
+.wave i.off{transform:scaleY(.05)}
+.q{font:600 clamp(25px,7.2vw,36px)/1.25 var(--text);overflow-wrap:break-word;hyphens:auto;margin-bottom:28px}
+.q.small{font-size:19px;font-weight:400;line-height:1.4;margin:20px 0 24px}
+.answer{font:900 clamp(30px,10vw,52px)/1.12 var(--display);overflow-wrap:break-word;hyphens:auto;margin-bottom:32px}
+.answer.long{font-size:clamp(23px,7.2vw,40px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .btn{min-height:76px}
+
+/* Финал */
+.final{list-style:none;padding:0;margin:28px 0;border-top:3px solid var(--ink)}
+.final li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:3px solid var(--ink);font-size:20px;font-weight:600}
+.final span{min-width:0;overflow-wrap:anywhere}
+.final b{font:800 26px/1 var(--display)}
+
+dialog{margin:auto;width:min(calc(100% - 40px),420px);border:3px solid #000;padding:22px;background:#fff;color:#000}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+dialog p{font-size:20px;font-weight:600;margin-bottom:18px}
+@media (max-height:640px){.time{font-size:60px}.wave{height:44px;margin-bottom:18px}.tickets{grid-auto-rows:minmax(92px,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <p id="dlg-t">Закончить игру и подвести итоги?</p>
+  <div class="stack">
+    <button class="btn solid" data-act="finish">Закончить игру</button>
+    <button class="btn" data-act="closeDialog">Играть дальше</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+// Уровни сложности: время в секундах и очки
+const LEVELS = {
+  green: {name: 'Зелёный', diff: 'лёгкий',  sec: 30, time: '30 секунд',   pts: 1},
+  blue:  {name: 'Синий',   diff: 'средний', sec: 60, time: '1 минута',    pts: 2},
+  black: {name: 'Чёрный',  diff: 'сложный', sec: 90, time: '1,5 минуты',  pts: 3},
+};
+const ROUNDS = [3, 5, 7, 10], MIN_TEAMS = 2, MAX_TEAMS = 8, BARS = 30, KEY = 'gromche-v1';
+
+const BANK = {};
+for (const lv in LEVELS) {
+  BANK[lv] = document.getElementById('q-' + lv).textContent.split('\n')
+    .map(l => l.split('|').map(s => s.trim())).filter(p => p[0] && p[1]).map(([q, a]) => ({q, a}));
+}
+
+const app = document.getElementById('app'), dlg = document.getElementById('dlg');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const plural = n => {
+  const d = n % 10, h = n % 100;
+  return d === 1 && h !== 11 ? 'очко' : d > 1 && d < 5 && (h < 12 || h > 14) ? 'очка' : 'очков';
+};
+
+const fresh = () => ({phase: 'setup', teams: [{name: '', score: 0}, {name: '', score: 0}], rounds: 5, turn: 0,
+  card: null, endsAt: 0, left: 0, paused: false, last: null, used: {green: [], blue: [], black: []}, sound: true});
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.teams) S = {...S, ...saved}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* Звук и экран */
+let ac;
+function unlockAudio() {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) {}
+}
+function beep(freq, dur, vol = .25) {
+  if (!S.sound || !ac || ac.state !== 'running') return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = 'square'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+let lock = null;
+async function keepAwake(on) {
+  try {
+    if (on && !lock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; }
+    else if (!on && lock) await lock.release();
+  } catch (e) {}
+}
+
+/* Таймер считает от времени окончания, поэтому не сбивается в фоне и после перезагрузки */
+let ticker = 0, shown = null;
+const remaining = () => S.paused ? S.left : Math.max(0, S.endsAt - Date.now());
+function tick() {
+  const ms = remaining(), sec = Math.ceil(ms / 1000), total = LEVELS[S.card.level].sec;
+  if (sec === shown) return;
+  const first = shown === null;
+  shown = sec;
+  const t = app.querySelector('.time');
+  t.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  t.classList.toggle('low', sec <= 10);
+  const live = Math.ceil(sec / total * BARS);
+  app.querySelectorAll('.wave i').forEach((b, i) => b.classList.toggle('off', i >= live));
+  if (sec === 0) {
+    clearInterval(ticker);
+    if (!first) { beep(196, .9, .35); if (navigator.vibrate) navigator.vibrate(400); }
+    app.querySelector('[data-act=pause]').hidden = true;
+    app.querySelector('.status').textContent = 'Время вышло';
+  } else if (!first && sec <= 5) beep(660, .12);
+}
+
+const soundBtn = () => `<button class="link" data-act="sound" aria-pressed="${S.sound}">${S.sound ? 'Звук включён' : 'Звук выключен'}</button>`;
+
+const VIEWS = {
+  setup() {
+    const word = [...'Громче!'].map((c, i) =>
+      `<span aria-hidden="true" style="font-weight:${200 + i * 115};font-size:calc(min(100vw,560px)*${(.075 + i * .0205).toFixed(4)})">${c}</span>`).join('');
+    return `<h1 class="logo" aria-label="Громче!" tabindex="-1">${word}</h1>
+    <p class="lead">Тяните билет, угадывайте по описанию, пока идёт время. Чем сложнее билет, тем больше очков.</p>
+    <form id="setup">
+      <span class="lbl">Команды</span>
+      ${S.teams.map((t, i) => `<div class="team-row">
+        <input name="team" value="${esc(t.name)}" placeholder="Команда ${i + 1}" aria-label="Название команды ${i + 1}" maxlength="24" autocomplete="off" enterkeyhint="done">
+        ${S.teams.length > MIN_TEAMS ? `<button type="button" class="icon" data-act="removeTeam" data-i="${i}" aria-label="Убрать команду ${i + 1}">×</button>` : ''}
+      </div>`).join('')}
+      ${S.teams.length < MAX_TEAMS ? '<button type="button" class="link" data-act="addTeam">Добавить команду</button>' : ''}
+      <fieldset><legend class="lbl">Билетов на команду</legend><div class="seg">
+        ${ROUNDS.map(r => `<label><input type="radio" name="rounds" value="${r}" ${r === S.rounds ? 'checked' : ''}>${r}</label>`).join('')}
+      </div></fieldset>
+      <button class="btn solid">Начать игру</button>
+    </form>`;
+  },
+  turn() {
+    const n = S.teams.length, cur = S.turn % n;
+    return `<div class="bar"><span>Круг ${Math.floor(S.turn / n) + 1} из ${S.rounds}</span>${soundBtn()}<button class="link" data-act="askFinish">Закончить</button></div>
+    <ul class="score" aria-label="Счёт">${S.teams.map((t, i) => `<li ${i === cur ? 'class="now"' : ''}><span>${esc(t.name)}</span><b>${t.score}</b></li>`).join('')}</ul>
+    ${undoNote()}
+    <h1 class="who" tabindex="-1">${esc(S.teams[cur].name)}</h1>
+    <p class="hint">Ваш ход. Время пойдёт, как только вытянете билет.</p>
+    <div class="tickets">${Object.entries(LEVELS).map(([id, l]) => `<button class="ticket ${id}" data-act="draw" data-level="${id}">
+      <span><strong>${l.name}</strong><small>${l.diff}, ${l.time}</small></span>
+      <span class="pts"><b>${l.pts}</b>${plural(l.pts)}</span></button>`).join('')}</div>`;
+  },
+  question() {
+    return `<div class="bar"><span class="status" role="status">${esc(S.teams[S.turn % S.teams.length].name)}</span>
+      <button class="link" data-act="pause">${S.paused ? 'Продолжить' : 'Пауза'}</button></div>
+    <div class="time" role="timer"></div>
+    <div class="wave" aria-hidden="true">${Array.from({length: BARS}, (_, i) =>
+      `<i style="--h:${(.28 + .72 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * .37 + .4))).toFixed(2)}"></i>`).join('')}</div>
+    <h1 class="q" tabindex="-1">${esc(S.card.q)}</h1>
+    <button class="btn solid push" data-act="reveal">Открыть ответ</button>`;
+  },
+  answer() {
+    const p = LEVELS[S.card.level].pts, long = S.card.a.split(/[\s-]/).some(w => w.length > 9);
+    return `<div class="bar"><span>${esc(S.teams[S.turn % S.teams.length].name)}</span></div>
+    <p class="q small">${esc(S.card.q)}</p>
+    <h1 class="answer ${long ? 'long' : ''}" tabindex="-1">${esc(S.card.a)}</h1>
+    <div class="pair push"><button class="btn" data-act="judge" data-ok="0">Неверно</button>
+    <button class="btn solid" data-act="judge" data-ok="1">Верно<br>+${p} ${plural(p)}</button></div>`;
+  },
+  final() {
+    const list = [...S.teams].sort((a, b) => b.score - a.score), top = list[0].score;
+    const win = list.filter(t => t.score === top);
+    const title = top === 0 ? 'Никто не набрал очков' : win.length > 1 ? 'Ничья' : esc(win[0].name);
+    const sub = top === 0 ? 'Попробуйте начать с зелёных билетов.' :
+      win.length > 1 ? 'Поделили первое место: ' + win.map(t => esc(t.name)).join(', ') + '.' : `Победа, ${top} ${plural(top)}!`;
+    return `<h1 class="who" style="margin-top:28px" tabindex="-1">${title}</h1><p class="hint">${sub}</p>
+    <ol class="final">${list.map(t => `<li><span>${esc(t.name)}</span><b>${t.score}</b></li>`).join('')}</ol>
+    ${undoNote()}
+    <div class="stack push"><button class="btn solid" data-act="again">Сыграть ещё раз</button>
+    <button class="btn" data-act="newTeams">Изменить команды</button></div>`;
+  },
+};
+function undoNote() {
+  if (!S.last) return '';
+  return `<div class="note" role="status"><span>${esc(S.teams[S.last.team].name)}: ${S.last.pts ? '+' + S.last.pts + ' ' + plural(S.last.pts) : 'неверно, 0 очков'}</span><button class="link" data-act="undo">Исправить</button></div>`;
+}
+
+function render(focus = true) {
+  clearInterval(ticker);
+  const playing = S.phase === 'question' || S.phase === 'answer';
+  if (playing) document.body.dataset.level = S.card.level; else delete document.body.dataset.level;
+  document.querySelector('meta[name=theme-color]').content = playing ? {green: '#007A3D', blue: '#0A48D6', black: '#000000'}[S.card.level] : '#FFD400';
+  app.innerHTML = VIEWS[S.phase]();
+  if (S.phase === 'question') { shown = null; tick(); if (!S.paused && remaining() > 0) ticker = setInterval(tick, 100); }
+  keepAwake(S.phase !== 'setup' && S.phase !== 'final');
+  save();
+  if (focus) { scrollTo(0, 0); const h = app.querySelector('h1'); if (h) h.focus({preventScroll: true}); }
+}
+
+function readSetup() {
+  const f = document.getElementById('setup');
+  if (!f) return;
+  S.teams = [...f.querySelectorAll('[name=team]')].map(i => ({name: i.value.trim(), score: 0}));
+  S.rounds = +f.querySelector('[name=rounds]:checked').value;
+}
+function start() {
+  S.teams = S.teams.map((t, i) => ({name: t.name || 'Команда ' + (i + 1), score: 0}));
+  Object.assign(S, {phase: 'turn', turn: 0, card: null, last: null});
+  render();
+}
+
+const ACTIONS = {
+  addTeam() { readSetup(); S.teams.push({name: '', score: 0}); render(false); [...app.querySelectorAll('[name=team]')].pop().focus(); },
+  removeTeam(b) { readSetup(); S.teams.splice(+b.dataset.i, 1); render(false); },
+  sound() { S.sound = !S.sound; render(false); app.querySelector('[data-act=sound]').focus(); if (S.sound) beep(660, .12); },
+  draw(b) {
+    const level = b.dataset.level;
+    let free = BANK[level].filter(c => !S.used[level].includes(c.q));
+    if (!free.length) { S.used[level] = []; free = BANK[level]; }   // колода кончилась — перемешиваем заново
+    const c = free[Math.floor(Math.random() * free.length)];
+    S.used[level].push(c.q);
+    Object.assign(S, {phase: 'question', card: {level, ...c}, paused: false, endsAt: Date.now() + LEVELS[level].sec * 1000, last: null});
+    render();
+  },
+  pause() {
+    if (S.paused) { S.endsAt = Date.now() + S.left; S.paused = false; }
+    else { S.left = remaining(); S.paused = true; }
+    render(false); app.querySelector('[data-act=pause]').focus();
+  },
+  reveal() { S.phase = 'answer'; render(); },
+  judge(b) {
+    const team = S.turn % S.teams.length, pts = b.dataset.ok === '1' ? LEVELS[S.card.level].pts : 0;
+    S.teams[team].score += pts;
+    S.last = {team, pts, card: S.card};
+    S.turn++; S.card = null;
+    S.phase = S.turn >= S.teams.length * S.rounds ? 'final' : 'turn';
+    if (pts) { beep(523, .12); setTimeout(() => beep(784, .25), 110); } else beep(165, .35);
+    render();
+  },
+  undo() {
+    const l = S.last;
+    S.teams[l.team].score -= l.pts; S.turn--;
+    Object.assign(S, {card: l.card, last: null, phase: 'answer'});
+    render();
+  },
+  askFinish() { dlg.showModal(); },
+  closeDialog() { dlg.close(); },
+  finish() { dlg.close(); S.phase = 'final'; S.last = null; render(); },
+  again() { start(); },
+  newTeams() { S.teams.forEach(t => { t.score = 0; }); S.phase = 'setup'; S.last = null; render(); },
+};
+
+document.addEventListener('click', e => {
+  unlockAudio();
+  const b = e.target.closest('[data-act]');
+  if (b) ACTIONS[b.dataset.act](b);
+});
+document.addEventListener('submit', e => { e.preventDefault(); readSetup(); start(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.phase !== 'setup' && S.phase !== 'final') keepAwake(true); });
+
+render(false);
+})();
+</script>
+</body>
+</html>
