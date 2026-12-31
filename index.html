@@ -319,15 +319,28 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 
 /* Звук и экран */
 let ac;
+// На iPhone (iOS 17+) просим играть звук даже в беззвучном режиме
+function audioMode() { try { if (navigator.audioSession) navigator.audioSession.type = S.sound ? 'playback' : 'auto'; } catch (e) {} }
 function unlockAudio() {
-  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) {}
+  if (!S.sound) return;
+  try {
+    audioMode();
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+  } catch (e) {}
 }
-function beep(freq, dur, vol = .25) {
-  if (!S.sound || !ac || ac.state !== 'running') return;
-  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+function tone(freq, dur, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + .02;
   o.type = 'square'; o.frequency.value = freq;
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
   o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+function beep(freq, dur, vol = .4) {
+  if (!S.sound || !ac) return;
+  if (ac.state === 'running') return tone(freq, dur, vol);
+  // звук ещё запускается: играем, как только он готов, но не с большим опозданием
+  const asked = Date.now();
+  ac.resume().then(() => { if (S.sound && Date.now() - asked < 700) tone(freq, dur, vol); }).catch(() => {});
 }
 let lock = null;
 async function keepAwake(on) {
@@ -352,10 +365,10 @@ function tick() {
   app.querySelectorAll('.wave i').forEach((b, i) => b.classList.toggle('off', i >= live));
   if (sec === 0) {
     clearInterval(ticker);
-    if (!first) { beep(196, .9, .35); if (navigator.vibrate) navigator.vibrate(400); }
+    if (!first) { beep(330, 1, .5); if (navigator.vibrate) navigator.vibrate(400); }
     app.querySelector('[data-act=pause]').hidden = true;
     app.querySelector('.status').textContent = 'Время вышло';
-  } else if (!first && sec <= 5) beep(660, .12);
+  } else if (!first && sec <= 5) beep(880, .15);
 }
 
 const soundBtn = () => `<button class="link" data-act="sound" aria-pressed="${S.sound}">${S.sound ? 'Звук включён' : 'Звук выключен'}</button>`;
@@ -452,7 +465,7 @@ function start() {
 const ACTIONS = {
   addTeam() { readSetup(); S.teams.push({name: '', score: 0}); render(false); [...app.querySelectorAll('[name=team]')].pop().focus(); },
   removeTeam(b) { readSetup(); S.teams.splice(+b.dataset.i, 1); render(false); },
-  sound() { S.sound = !S.sound; render(false); app.querySelector('[data-act=sound]').focus(); if (S.sound) beep(660, .12); },
+  sound() { S.sound = !S.sound; render(false); app.querySelector('[data-act=sound]').focus(); audioMode(); if (S.sound) { unlockAudio(); beep(660, .2); } },
   draw(b) {
     const level = b.dataset.level;
     let free = BANK[level].filter(c => !S.used[level].includes(c.q));
@@ -460,6 +473,7 @@ const ACTIONS = {
     const c = free[Math.floor(Math.random() * free.length)];
     S.used[level].push(c.q);
     Object.assign(S, {phase: 'question', card: {level, ...c}, paused: false, endsAt: Date.now() + LEVELS[level].sec * 1000, last: null});
+    beep(660, .2);
     render();
   },
   pause() {
@@ -474,7 +488,7 @@ const ACTIONS = {
     S.last = {team, pts, card: S.card};
     S.turn++; S.card = null;
     S.phase = S.turn >= S.teams.length * S.rounds ? 'final' : 'turn';
-    if (pts) { beep(523, .12); setTimeout(() => beep(784, .25), 110); } else beep(165, .35);
+    if (pts) { beep(523, .12); setTimeout(() => beep(784, .25), 110); } else beep(294, .4);
     render();
   },
   undo() {
